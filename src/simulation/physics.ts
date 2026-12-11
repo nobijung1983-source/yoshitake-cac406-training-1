@@ -182,7 +182,7 @@ export function stepPouringSimulation(state: SimState, dt: number): SimState {
       defects = addDefect(defects, 'erosion', cavityFill, 4);
     }
     alertKey = 'tooFast';
-  } else if (hasStartedPour && cavityFill > 8 && basinLevel < 15 && cavityFill < 95) {
+  } else if (hasStartedPour && cavityFill > 18 && basinLevel < 12 && cavityFill < 95) {
     if (Math.random() < dt * 1.4 * part.sensitivity.gas) {
       defects = addDefect(defects, 'gas', cavityFill);
     }
