@@ -97,12 +97,18 @@ export function PouringGame({ language, onGoToQuiz }: PouringGameProps) {
             ladleHeight: Math.max(15, prev.ladleHeight - 2),
           };
         }
-        // Equilibrium tilt is ~28°; keep basin steady at 65–82% (never <15% and never >102%)
+        // Fill basin briskly to 45% first, then hold equilibrium at 65–82%
         const targetTilt =
-          prev.basinLevel > 82 ? 24 : prev.basinLevel < 65 ? 36 : 29;
+          prev.basinLevel < 45
+            ? 42
+            : prev.basinLevel > 82
+              ? 24
+              : prev.basinLevel < 65
+                ? 36
+                : 29;
         const nextTilt =
           prev.tiltAngle < targetTilt
-            ? Math.min(targetTilt, prev.tiltAngle + 4)
+            ? Math.min(targetTilt, prev.tiltAngle + 6)
             : Math.max(targetTilt, prev.tiltAngle - 3);
         return {
           ...prev,
