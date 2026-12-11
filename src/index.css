@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Noto Sans Thai', 'Noto Sans JP', 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Custom range slider styling for industrial foundry controls */
+input[type='range'].foundry-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].foundry-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+input[type='range'].foundry-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: #f59e0b;
+  border: 2px solid #fef3c7;
+  margin-top: -7px;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+}
