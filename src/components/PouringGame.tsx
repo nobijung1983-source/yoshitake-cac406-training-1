@@ -97,9 +97,9 @@ export function PouringGame({ language, onGoToQuiz }: PouringGameProps) {
             ladleHeight: Math.max(15, prev.ladleHeight - 2),
           };
         }
-        // Maintain steady basin-full pour (60–80%) without overflowing
+        // Equilibrium tilt is ~28°; keep basin steady at 65–82% (never <15% and never >102%)
         const targetTilt =
-          prev.basinLevel > 78 ? 20 : prev.basinLevel < 50 ? 34 : 27;
+          prev.basinLevel > 82 ? 24 : prev.basinLevel < 65 ? 36 : 29;
         const nextTilt =
           prev.tiltAngle < targetTilt
             ? Math.min(targetTilt, prev.tiltAngle + 4)
